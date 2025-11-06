@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace EmployeeManagement.Repositories
 {
-    public class EmployeeRepository
+    public class EmployeeRepository: IEmployeeRepository
     {
         private readonly AppDbContext _context;
         public EmployeeRepository(AppDbContext context) => _context = context;

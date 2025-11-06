@@ -4,7 +4,7 @@ using System.Collections.Generic;
 
 namespace EmployeeManagement.Services
 {
-    public class UserService
+    public class UserService: IUserSevice
     {
         // Demo in-memory users.Replace with persistent store + hashed passwords in prod.
        private readonly List<AppUser> _users = new()

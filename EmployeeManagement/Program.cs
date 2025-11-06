@@ -1,3 +1,11 @@
+using System.Text;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using EmployeeManagement.Data;
+using EmployeeManagement.Repositories;
+using EmployeeManagement.Services;
+using EmployeeManagement.Middlewares;
+using EmployeeManagement.Filters;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -8,6 +16,11 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddDbContext<EmployeeManagement.Data.AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("EmployeeDatabase") ?? throw new InvalidOperationException("Connection string 'EmployeeContext' not found.")));
+builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
+builder.Services.AddScoped<IEmployeeService, EmployeeService>();
+builder.Services.AddScoped<IUserSevice, UserService>();
+builder.Services.AddSingleton<JwtTokenService>();
+builder.Services.AddScoped<LogActionFilter>();
 
 var app = builder.Build();
 

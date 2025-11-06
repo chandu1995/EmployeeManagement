@@ -3,7 +3,7 @@ using EmployeeManagement.Repositories;
 
 namespace EmployeeManagement.Services
 {
-    public class EmployeeService
+    public class EmployeeService: IEmployeeService
     {
         private readonly IEmployeeRepository _repo;
         public EmployeeService(IEmployeeRepository repo) => _repo = repo;
